@@ -37,5 +37,3 @@ class PythonTest(unittest.TestCase):
 		dictionary = Dictionary[str, Vector3].new0()
 		dictionary[1] = Vector3.new0()
 		self.assertEqual(len(dictionary), 0)
-		#dictionary["key"] = "hello"
-		#self.assertEqual(len(dictionary), 0)
