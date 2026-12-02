@@ -466,7 +466,7 @@ def generate_return_statement(method_):
             result = f"{INDENT * 2}return _ret"
         else:
             if ret_val.type in classes - builtin_classes:
-                result = f"{INDENT * 2}return smart_cast(_ret).get_pyscript() if not _ret._ptr.is_null() else None"
+                result = f"{INDENT * 2}return smart_cast(_ret)._internal_get_pyscript() if not _ret._ptr.is_null() else None"
             else:
                 result = ""
                 result += f"{INDENT * 2}return _ret"
@@ -1116,7 +1116,19 @@ def generate_get_type(classname):
 
 def generate_get_py_script_method():
     result = ""
+    result = generate_newline(result)
     result += f"{INDENT}def get_pyscript(self):"
+    result = generate_newline(result)
+    result += f"{INDENT*2}print('====================================WARNING===============================\\nThe function `get_pyscript` is now be obsolete and will be removed in the future.\\nThe python script is now obtained automatically\\n==========================================================================')"
+    result = generate_newline(result)
+    result += f"{INDENT * 2}id = self.get_instance_id()"
+    result = generate_newline(result)
+    result += f"{INDENT * 2}script = c_utils.py_get_py_script(id, self)"
+    result = generate_newline(result)
+    result += f"{INDENT * 2}return script"
+    result = generate_newline(result)
+
+    result += f"{INDENT}def _internal_get_pyscript(self):"
     result = generate_newline(result)
     result += f"{INDENT * 2}id = self.get_instance_id()"
     result = generate_newline(result)
