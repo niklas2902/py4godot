@@ -132,7 +132,7 @@ def generate_args(method_with_args, builtin_classes, is_cpp=False, should_make_s
 
     for arg in method_with_args["arguments"]:
         if arg["type"] not in builtin_classes and not arg["type"].startswith("enum::") and not arg["type"].startswith(
-                "bitfield::") and not arg["type"].startswith("typedarray::") \
+                "bitfield::") and not arg["type"].startswith("typedarray::") and not arg["type"].startswith("typeddictionary::") \
                 and not arg["type"] == "Variant":
             if should_make_shared:
                 result += f"{make_ptr(unenumize_type(untypearray_or_dictionary(unbitfield_type(arg['type']))))} {pythonize_name(arg['name'])}, "
@@ -1669,6 +1669,8 @@ def generate_ret_ptr(type_, _ret_name = "_ret"):
 def unref_pointer(type_, value_name="value"):
 
     if type_ in typed_arrays_names or "typedarray::" in type_:
+        return f"*({value_name})"
+    if "typeddictionary::" in type_:
         return f"*({value_name})"
     if type_ in builtin_classes - {"int", "float", "bool", "Nil"}:
         return f"*({value_name})"
