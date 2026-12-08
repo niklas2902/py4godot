@@ -93,20 +93,6 @@ void init_pluginscript_api(){
     }
     pluginscript_initialized = true;
 
-
-    // Buffer to hold the converted narrow string
-    char current_dir[256];
-    /*if (_getcwd(current_dir, sizeof(current_dir)) == NULL) {
-        print_error("Error getting current directory");
-        return;
-    }
-
-    // Construct the full path using the current working directory and PYTHONHOME
-    #ifdef AUTO_INSTALL
-    std::string install_dependencies = std::string(current_dir) + "/" + python_home_narrow + "/python.exe addons/py4godot/install_dependencies.py";
-    system(install_dependencies.c_str());
-    #endif
-    */
     Py_SetProgramName(L"python");
 
     #if defined(__ANDROID__)
@@ -261,7 +247,6 @@ void init_pluginscript_api(){
         return ;
     }
 
-    // Release the Kraken... er I mean the GIL !
     gilstate = PyEval_SaveThread();
     print_error("###FINISHED INIT PLUGINSCRIPT######");
 
@@ -431,7 +416,7 @@ void PyScriptExtension::_instance_create( Object& for_object, GDExtensionTypePtr
     update_instance_data(gd_instance, instance);
     instance_datas.push_back(gd_instance);
     set_owner(gd_instance->owner, ((void**)for_object.godot_owner)[0]);
-    //instance.godot_owner = for_object.godot_owner;
+
     this->reference();
     gd_instance->script = this;
     Py_INCREF(gd_instance->owner);
