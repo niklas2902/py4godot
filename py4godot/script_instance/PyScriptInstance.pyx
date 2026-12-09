@@ -22,7 +22,6 @@ l = []
 cdef api GDExtensionBool instance_set(GDExtensionScriptInstanceDataPtr p_instance, GDExtensionConstStringNamePtr p_name, GDExtensionConstVariantPtr p_value) noexcept:
     py_log("instance_set")
     cdef InstanceData* instance = <InstanceData*>p_instance
-    #TODO still a problem with custom string attributes. Why is this still crashing?
     cdef object method_name = core.StringName.__new__(core.StringName)
     cdef shared_ptr[cppbridge.StringName] internal_method_name  = create_string_name_from_ptr((<void**>p_name)[0])
     method_name._ptr = create_wrapper_from_StringName_ptr(internal_method_name)
@@ -50,7 +49,6 @@ cdef api GDExtensionBool instance_get(GDExtensionScriptInstanceDataPtr p_instanc
     py_log("instance_get")
     cdef InstanceData* instance = <InstanceData*>p_instance
     cdef object method_name = core.StringName.__new__(core.StringName)
-    #TODO still a problem with custom string attributes. Why is this still crashing?
     cdef objectmethod_name = core.StringName.__new__(core.StringName)
     cdef shared_ptr[cppbridge.StringName] internal_method_name = create_string_name_from_ptr((<void**>p_name)[0])
     method_name._ptr = create_wrapper_from_StringName_ptr(internal_method_name)
@@ -79,27 +77,6 @@ def fix_string_behavior(gd_object, val, name):
     get_val.shouldBeDeleted = False
     return get_val
 
-"""cdef api const GDExtensionMethodInfo * instance_get_method_list(GDExtensionScriptInstanceDataPtr p_instance, uint32_t *r_count) :
-    global method_infos
-    py_log("call_method_list")
-    cdef InstanceData instance = <InstanceData>p_instance
-    try:
-        r_count[0] = len(instance.methods) #TODO enable properties
-
-        if method_infos != NULL:
-            return method_infos
-
-        method_infos = <GDExtensionMethodInfo*>malloc(sizeof(GDExtensionMethodInfo)* len(instance.methods))
-        for index in range(0, len(instance.methods)):
-            method_infos[index] = (<MethodDescription>(instance.methods[index])).method_info
-            py_log("set method_info",
-            (<MethodDescription>(instance.methods[index])).method_info.argument_count,
-            (<MethodDescription>(instance.methods[index])).argument_count)
-    except Exception as e:
-        error("Exception in method_list:", e)
-    return method_infos
-"""
-
 cdef api GDExtensionBool is_overridden(GDExtensionScriptInstanceDataPtr p_instance, GDExtensionConstStringNamePtr p_name):
     py_log("instance_has_method")
     cdef InstanceData* instance = <InstanceData*>p_instance
@@ -114,9 +91,6 @@ cdef api GDExtensionBool is_overridden(GDExtensionScriptInstanceDataPtr p_instan
     except Exception as e:
         print_error(f"Exception: {e}") # !this gets generated print_error
     method = getattr(<object>(instance.owner), py_method_name_str, None)
-    #print_error(py_method_name_str)
-    #print_error(method)
-    #print_error(hasattr(method, "gd_is_native"))
     return method is not None and not hasattr(method, "gd_is_native")
 
 cdef api GDExtensionBool instance_has_method(GDExtensionScriptInstanceDataPtr p_instance, GDExtensionConstStringNamePtr p_name) noexcept:
@@ -141,7 +115,6 @@ cdef unrefcount(object object):
 cdef api MethodCallData instance_call(GDExtensionScriptInstanceDataPtr p_self, GDExtensionConstStringNamePtr p_method, const GDExtensionConstVariantPtr *p_args, GDExtensionInt p_argument_count, GDExtensionVariantPtr r_return, GDExtensionCallError *r_error) noexcept:
     py_log("instance_call")
     cdef InstanceData* instance = <InstanceData*>p_self
-    #TODO still a problem with custom string attributes. Why is this still crashing?
     cdef object method_name = core.StringName.__new__(core.StringName)
     cdef shared_ptr[cppbridge.StringName] internal_method_name = create_string_name_from_ptr((<void**>p_method)[0])
     method_name._ptr = create_wrapper_from_StringName_ptr(internal_method_name)
@@ -163,7 +136,7 @@ cdef api MethodCallData instance_call(GDExtensionScriptInstanceDataPtr p_self, G
         for index in range(0, p_argument_count):
             var.native_ptr = <void*>p_args[index]
             arg = <object>var.get_converted_value(True)
-            if type(arg) in types_to_decref:#or isinstance(arg, Object):
+            if type(arg) in types_to_decref:
                 Py_DECREF(arg)
             elif isinstance(arg, CoreType):
                 Py_DECREF(arg)
