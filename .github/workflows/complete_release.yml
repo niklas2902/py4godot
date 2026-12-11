@@ -15,7 +15,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu:24.04
     container: niklas2902/py4godot:4.8
     steps:
       - uses: actions/checkout@v4
