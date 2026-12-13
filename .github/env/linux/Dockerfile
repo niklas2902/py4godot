@@ -1,5 +1,5 @@
 # Use an Ubuntu base image (x86_64)
-FROM ubuntu:latest
+FROM ubuntu:24.04
 
 # Avoid interactive prompts
 ENV DEBIAN_FRONTEND=noninteractive
