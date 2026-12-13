@@ -1485,12 +1485,12 @@ def generate_switch_methods(class_):
 
     if class_["name"] == "Array":
         method_id = method_ids['normal_methods'][class_['name']]['set_typed']
-        res += f"{INDENT * 3}case {method_id}:py_set_typed(PyLong_AsLong(PyTuple_GetItem(args_tuple,0)),wrapper__extract_ptr_from_StringNameWrapper(PyTuple_GetItem(args_tuple,1)), PyTuple_GetItem(args_tuple,2));return Py_None;"
+        res += f"{INDENT * 3}case {method_id}:py_set_typed((GDExtensionVariantType)PyLong_AsLong(PyTuple_GetItem(args_tuple,0)),wrapper__extract_ptr_from_StringNameWrapper(PyTuple_GetItem(args_tuple,1)), PyTuple_GetItem(args_tuple,2));return Py_None;"
         res = generate_newline(res)
 
     if class_["name"] == "Dictionary":
         method_id = method_ids['normal_methods'][class_['name']]['set_typed']
-        res += f"{INDENT * 3}case {method_id}:py_set_typed(PyLong_AsLong(PyTuple_GetItem(args_tuple,0)),wrapper__extract_ptr_from_StringNameWrapper(PyTuple_GetItem(args_tuple,1)), PyTuple_GetItem(args_tuple,2), PyLong_AsLong(PyTuple_GetItem(args_tuple,3)),wrapper__extract_ptr_from_StringNameWrapper(PyTuple_GetItem(args_tuple,4)), PyTuple_GetItem(args_tuple,5));return Py_None;"
+        res += f"{INDENT * 3}case {method_id}:py_set_typed((GDExtensionVariantType)PyLong_AsLong(PyTuple_GetItem(args_tuple,0)),wrapper__extract_ptr_from_StringNameWrapper(PyTuple_GetItem(args_tuple,1)), PyTuple_GetItem(args_tuple,2), (GDExtensionVariantType)PyLong_AsLong(PyTuple_GetItem(args_tuple,3)),wrapper__extract_ptr_from_StringNameWrapper(PyTuple_GetItem(args_tuple,4)), PyTuple_GetItem(args_tuple,5));return Py_None;"
         res = generate_newline(res)
     res += f"{INDENT*2}}}"
     res = generate_newline(res)
@@ -2220,7 +2220,7 @@ def generate_classes(classes, filename, is_core=False):
 
 def generate_special_methods_normal_array():
     res = ""
-    res += f"{INDENT*1}void Array::set_typed(GDExtensionVariantType type, std::shared_ptr<StringName> class_name, PyObject* script){{auto var = Variant(1); if (script != Py_None) {{var.init_from_py_object_native_ptr(script, \"Object\");}};functions::get_array_set_typed()(&this->godot_owner, (GDExtensionVariantType)type, &class_name->godot_owner, &var.native_ptr);}}"
+    res += f"{INDENT*1}void Array::set_typed(GDExtensionVariantType type, std::shared_ptr<StringName> class_name, PyObject* script){{auto var = Variant(1); if (script != Py_None) {{var.init_from_py_object_native_ptr(script, \"Object\");}};functions::get_array_set_typed()(&this->godot_owner, type, &class_name->godot_owner, &var.native_ptr);}}"
     res = generate_newline(res)
     res += f"{INDENT*1}void Array::py_set_typed(GDExtensionVariantType type, std::shared_ptr<StringName>  class_name, PyObject* script){{"
     res = generate_newline(res)
