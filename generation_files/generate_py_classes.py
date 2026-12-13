@@ -138,11 +138,11 @@ def generate_constructor_args(class_, constructor):
             if should_turn_string_to_nodepath(class_, constructor): # We want to be able to create a NodePath from String
                 result += f"{pythonize_name(arg['name'])}:'{unvariant(class_['name'],untypearray_or_dictionary(unbitfield_type(arg['type'])))}' , "
             else:
-                result += f"{pythonize_name(arg['name'])}:'{unnodepath(unstringname(unstring(unvariant(class_["name"],untypearray_or_dictionary(unbitfield_type(arg['type']))))))}' , "
+                result += f"{pythonize_name(arg['name'])}:'{unnodepath(unstringname(unstring(unvariant(class_['name'],untypearray_or_dictionary(unbitfield_type(arg['type']))))))}' , "
         else:
             # enums are marked with enum:: . To be able to use this, we have to strip this
             arg_type = arg["type"].replace("enum::", "")
-            result += f"{pythonize_name(arg['name'])}:'{unstringname(unnodepath(unstring(unvariant(class_["name"],untypearray_or_dictionary(unenumize_type(arg_type))))))}', "
+            result += f"{pythonize_name(arg['name'])}:'{unstringname(unnodepath(unstring(unvariant(class_['name'],untypearray_or_dictionary(unenumize_type(arg_type))))))}', "
     result = result[:-2]
     return result
 
