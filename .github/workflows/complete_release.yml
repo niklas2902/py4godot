@@ -15,7 +15,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu:24.04
+    runs-on: ubuntu-24.04
     container: niklas2902/py4godot:4.8
     steps:
       - uses: actions/checkout@v4
@@ -63,7 +63,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             target: linux
           - os: windows-latest        # was ubuntu-latest -- MSVC/pwsh steps cannot run on Linux
             target: windows
@@ -171,7 +171,7 @@ jobs:
 
   combine:
     needs: build_cpp
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Download all platform builds
         uses: actions/download-artifact@v4
