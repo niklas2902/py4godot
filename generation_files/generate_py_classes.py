@@ -2069,7 +2069,7 @@ def generate_getitem_class_array(class_):
     res = ""
     res+= f"{INDENT}def __class_getitem__(cls, item):"
     res = generate_newline(res)
-    res += f"{INDENT * 2}{class_["'ame']}.type_ = item"
+    res += f"{INDENT * 2}{class_['name']}.type_ = item"
     res = generate_newline(res)
     res += f"{INDENT*2}return cls"
     return res
