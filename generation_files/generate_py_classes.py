@@ -1374,7 +1374,7 @@ def generate_property(property, classname):
         elif "typedarray" in property['type']:
             result += f"{INDENT}def {pythonize_name(property['name'])}(self, value:'Array'):"
         else:
-            result += f"{INDENT}def {pythonize_name(property['name'])}(self,  value:'{import_type(objectify_type(unnodepath(unstringname(unvariant(class_["name"],unstring(untypearray_or_dictionary(simplify_type(property['type']))))))), classname)}'):"
+            result += f"{INDENT}def {pythonize_name(property['name'])}(self,  value:'{import_type(objectify_type(unnodepath(unstringname(unvariant(class_['name'],unstring(untypearray_or_dictionary(simplify_type(property['type']))))))), classname)}'):"
         result = generate_newline(result)
         if "index" in property.keys():
             result += f"{INDENT * 2}self.{pythonize_name(property['setter'])}({property['index']}, value)" #TODO: are there more cases like this?
