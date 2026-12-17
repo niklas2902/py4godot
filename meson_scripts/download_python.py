@@ -97,7 +97,7 @@ def copy_to_build(export_folder, platform, asset_store_build):
     """function for copying files to build folder"""
     ignore_pattern = ignore_patterns("build")
     if asset_store_build:
-        ignore_pattern = ignore_patterns("build", "*.whl", "*.tar", "*.gz", "bin")
+        ignore_pattern = ignore_patterns("build", "*.whl", "*.tar", "*.gz", "bin", "*.exe")
     if (not os.path.isdir(copy_dir + "/" + platform + "/" + export_folder)):
         copytree(python_files_dir + "/" + export_folder, copy_dir + "/" + platform + "/" + export_folder,
                  ignore=ignore_pattern)  # build and lib are unnecessary
