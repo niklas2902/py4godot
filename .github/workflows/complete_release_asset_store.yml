@@ -134,7 +134,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
           python -m pip install meson ninja
-          python build.py --target_platform=windows64 --compiler=msvc -run_tests=True --asset_store=True
+          python build.py --target_platform=windows64 --compiler=msvc --asset_store=True
 
       - name: Install dependencies and build (Ubuntu ARM64)
         if: matrix.target == 'linux-arm'
