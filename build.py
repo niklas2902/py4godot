@@ -147,10 +147,10 @@ if args.compiler is None:
 
 copy_tools.clear_build()
 # loading the needed python files for the target platform
-download_python.download_file(args.target_platform, allow_copy=True)
+download_python.download_file(args.target_platform, asset_store_build, allow_copy=True)
 
 # downlaod needed python files for the current platform
-download_python.download_file(current_platform, allow_copy=False)
+download_python.download_file(current_platform, False, allow_copy=False)
 create_python_paths()
 
 compile_python_ver_file(current_platform)

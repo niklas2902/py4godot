@@ -26,7 +26,7 @@ site.addsitedir(os.getcwd())
 """
 
 
-def download_file(platform, allow_copy=False):
+def download_file(platform, asset_store_build, allow_copy=False):
     """Function for downloading python versions for various platforms and extracting them to the build folder"""
     python_folder = f"{python_ver}-" + platform
 
@@ -65,7 +65,7 @@ def download_file(platform, allow_copy=False):
     if (allow_copy):
         create_sitecustomization(export_name, platform)
         delete_pip(platform, export_name)
-        copy_to_build(export_name + "/", platform)
+        copy_to_build(export_name + "/", platform, asset_store_build)
 
 
 def decompress_zstandard_to_folder(input_file):
@@ -93,11 +93,16 @@ def extract_archive(file, export_name):
                 zip_ref.extractall(python_files_dir + "/" + export_name)
 
 
-def copy_to_build(export_folder, platform):
+def copy_to_build(export_folder, platform, asset_store_build):
     """function for copying files to build folder"""
+    ignore_pattern = ignore_patterns("build")
+    if asset_store_build:
+        ignore_pattern = ignore_patterns("build", "*.whl", "*.tar", "*.gz", "bin")
     if (not os.path.isdir(copy_dir + "/" + platform + "/" + export_folder)):
         copytree(python_files_dir + "/" + export_folder, copy_dir + "/" + platform + "/" + export_folder,
-                 ignore=ignore_patterns("build"))  # build and lib are unnecessary
+                 ignore=ignore_pattern)  # build and lib are unnecessary
+    if ("linux" in platform or "darwin" in platform) and asset_store_build:
+        os.mkdir(copy_dir + "/" + platform + "/" + export_folder + "/python/bin")
     if "linux" in platform:
         # Ensure Python is executable
         target_dir = python_files_dir + "/" + export_folder
