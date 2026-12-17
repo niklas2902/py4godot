@@ -1,4 +1,4 @@
-name: complete release
+name: complete release asset store
 
 on:
   workflow_dispatch:     # Allows manual triggering
