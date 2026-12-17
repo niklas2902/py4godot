@@ -119,6 +119,7 @@ my_parser.add_argument('--compiler',
 my_parser.add_argument('--target_platform',
                        help='specify the platform, you want to go build for')
 my_parser.add_argument("-run_tests", help="should tests be run", default="False")
+my_parser.add_argument("--asset_store", help="should tests be run", default="False")
 my_parser.add_argument("-download_godot", help="should tests be run", default="False")
 my_parser.add_argument("-create_plugin", help="Should this create a plugin", default="True")
 my_parser.add_argument("-buildtype", help="Should this be a debug build or release build, options are release or debugoptimized", default="release")
@@ -131,6 +132,7 @@ args = my_parser.parse_args()
 should_run_tests = args.run_tests.lower() == "true"
 # Determining if godot binary should be downloaded
 should_download_godot = args.download_godot.lower() == "true"
+asset_store_build = args.asset_store.lower() == "true"
 build_dir = f"build/{args.target_platform}"
 
 build_type = args.buildtype.lower().strip()
@@ -201,7 +203,7 @@ try:
 
     fix_macos_paths()
     create_gdextension(args.target_platform)
-    copy_tools.run(args.target_platform)
+    copy_tools.run(args.target_platform, asset_store_build)
     copy_tools.copy_main(args.target_platform)
     copy_tools.copy_stub_files(args.target_platform)
     copy_tools.copy_experimental(args.target_platform)

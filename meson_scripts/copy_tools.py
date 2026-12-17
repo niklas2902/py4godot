@@ -13,7 +13,7 @@ def strip_platform(text):
     return text.lstrip("linuxarm64").lstrip("linux64").lstrip("windows64").lstrip("windows32").lstrip("linux32").lstrip("darwin64").lstrip("androidarm64")
 
 
-def run(platform):
+def run(platform, is_asset_store_build):
     # copying all the files from build to the folder of the add-on
     list_dll = []
     if "windows" in platform:
@@ -24,6 +24,8 @@ def run(platform):
         list_dll = list(filter(lambda pathname: not (pathname.endswith("main.dylib") or pathname.endswith("pythonscript.dylib")),glob.glob("**/*.dylib", recursive=True)))
     for entry in list_dll:
         if "cpython" in entry:
+            continue
+        if entry.endswith(("python", "python3", "pip", ".exe", ".zip", ".whl")):
             continue
         entry = entry.lstrip("/")
         if entry.startswith("build"):
