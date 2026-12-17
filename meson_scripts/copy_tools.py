@@ -25,7 +25,7 @@ def run(platform, is_asset_store_build):
     for entry in list_dll:
         if "cpython" in entry:
             continue
-        if entry.endswith(("python", "python3", "pip", ".exe", ".zip", ".whl")):
+        if entry.endswith(("python", "python3", "pip", ".exe", ".zip", ".whl", ".tar", ".gz")):
             continue
         entry = entry.lstrip("/")
         if entry.startswith("build"):
